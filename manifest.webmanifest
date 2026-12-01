@@ -1,0 +1,22 @@
+{
+  "name": "Asthma Flare Diary",
+  "short_name": "Flare Diary",
+  "description": "A private, local asthma flare and medication diary.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff7ff",
+  "theme_color": "#1674d2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
