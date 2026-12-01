@@ -30,3 +30,8 @@ This is a personal logging tool, not a medical device or treatment guide. It doe
 ## App icons
 
 Included icons: `favicon.ico`, `favicon.png`, `icon-192.png`, `icon-512.png`, and `apple-touch-icon.png`, plus `manifest.webmanifest`. On Android, open the deployed GitHub Pages site in Chrome and choose **Add to Home screen** or **Install app** to use the icon.
+
+
+## Daily medication and entry editing
+
+Viani/Viani Forte and Prednisolon are set as daily values. Symptoms are in a separate panel. Each active-log entry has Edit and Delete controls; edits can update its details, severity, date, and time. App icons and a web app manifest are included for browser/home-screen use.
