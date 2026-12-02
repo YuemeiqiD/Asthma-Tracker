@@ -29,6 +29,19 @@
 .day-event-body .tag{font-size:11px;vertical-align:middle;margin-left:4px}
 .archive-content{font-size:14px;color:#355575;padding-top:10px;display:grid;gap:5px}.hidden{display:none!important}.modalback{position:fixed;inset:0;background:#09284955;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:10}.modal{width:min(100%,560px);max-height:92dvh;overflow:auto;background:#f8fbff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 20px 70px #001c3d44}.modal h2{margin:0 0 6px;font-size:24px}.formlabel{font-size:14px;font-weight:700;margin:14px 0 7px;display:block}.note{font-size:12px;color:var(--muted)}.footer{font-size:12px;color:var(--muted);text-align:center;padding:12px}.pill{border-radius:22px;background:#e4f2ff;padding:7px 11px;font-size:13px;color:#225c91}
 @media(max-width:420px){.panel{padding:14px}.stat{padding:11px}.med{gap:7px}.med svg{width:30px;height:30px}.med strong{font-size:14px}.med small{font-size:12px}.big{font-size:28px}}
+
+/* Inline symptom severity selector */
+.sev[data-inline-sev="Green"]{background:#e4f6ed;color:#159563;border-color:#a9dfc7}
+.sev[data-inline-sev="Green-yellow"]{background:#eff5d7;color:#788f0b;border-color:#d5e59a}
+.sev[data-inline-sev="Yellow"]{background:#fff4c9;color:#b88700;border-color:#f0d978}
+.sev[data-inline-sev="Orange"]{background:#fff0df;color:#d97908;border-color:#f3c28d}
+.sev[data-inline-sev="Red"]{background:#fde5eb;color:#d31345;border-color:#f2a5b8}
+.sev[data-inline-sev="Green"].selected{background:#159563;border-color:#159563;color:#fff}
+.sev[data-inline-sev="Green-yellow"].selected{background:#788f0b;border-color:#788f0b;color:#fff}
+.sev[data-inline-sev="Yellow"].selected{background:#b88700;border-color:#b88700;color:#fff}
+.sev[data-inline-sev="Orange"].selected{background:#d97908;border-color:#d97908;color:#fff}
+.sev[data-inline-sev="Red"].selected{background:#d31345;border-color:#d31345;color:#fff}
+
 </style></head><body><main>
 <div class="top"><div class="brand">Breathe · Flare diary</div><button id="archiveJump">Archive</button></div>
 <section class="panel" id="activePanel"><div class="headrow"><h1 class="h1">Asthma flare</h1><span class="badge" id="status">No active flare</span></div><p class="sub" id="dayline">Start a flare to begin logging.</p>
