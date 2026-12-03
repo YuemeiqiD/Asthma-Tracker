@@ -57,11 +57,19 @@
 .day-event.cat-blue{background:#eff7ff;border-color:#a9d0f4}
 .day-event.cat-blue .day-event-body strong{color:#176cae}
 
-</style></head><body><main>
+.dose-check-panel{margin:12px 0 18px;padding:13px 14px;background:#f4f8fc;border:1px solid #dce8f3;border-radius:16px}.dose-check-heading{font-size:14px;font-weight:750;margin-bottom:9px;color:#294c70}.dose-check-grid{display:grid;gap:8px}.dose-check-row{display:grid;grid-template-columns:1.15fr 1fr 1fr;align-items:center;gap:8px;font-size:13px}.dose-check-row strong{font-size:14px}.dose-check-labels{color:var(--muted);font-size:12px;text-align:center}.dose-check{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;background:#fff;border:1px solid #d8e4ef;border-radius:10px;font-size:12px;color:#395b80}.dose-check input{width:16px;height:16px;accent-color:#2878b9;margin:0}</style></head><body><main>
 <div class="top"><div class="brand">Breather · Flare diary</div><button id="archiveJump">Archive</button></div>
 <section class="panel" id="activePanel"><div class="headrow"><h1 class="h1">Asthma flare</h1><span class="badge" id="status">No active flare</span></div><p class="sub" id="dayline">Start a flare to begin logging.</p>
 <div class="row" style="margin:0 0 16px"><button class="btn" id="startFlare">Start flare</button><button class="btn danger" id="endFlare" disabled>Mark flare as finished</button></div>
 <div class="stats"><div class="stat"><div class="label">Bronchodilator total</div><div class="big" id="totalDose">0 doses</div><div class="small" id="totalPuffs">0 puffs total</div><div class="indented"><div><span>Salbutamol</span><b id="salCount">0 doses</b></div><div><span>Berodual</span><b id="berCount">0 doses</b></div></div></div><div class="stat"><div class="label">Last bronchodilator</div><div class="big" id="lastTime">—</div><div class="small">Salbutamol or Berodual</div></div></div>
+<div class="dose-check-panel">
+  <div class="dose-check-heading">Medication doses</div>
+  <div class="dose-check-grid">
+    <div class="dose-check-row dose-check-labels"><span></span><span>Morning</span><span>Evening</span></div>
+    <div class="dose-check-row"><strong>Controller</strong><label class="dose-check"><input type="checkbox" data-dose-check="controllerMorning"><span>Done</span></label><label class="dose-check"><input type="checkbox" data-dose-check="controllerEvening"><span>Done</span></label></div>
+    <div class="dose-check-row"><strong>Prednisolon</strong><label class="dose-check"><input type="checkbox" data-dose-check="predMorning"><span>Done</span></label><label class="dose-check"><input type="checkbox" data-dose-check="predEvening"><span>Done</span></label></div>
+  </div>
+</div>
 <div class="rule"></div><h2 class="sectiontitle">Bronchodilators</h2><div class="medgrid">
 <button class="med" data-med="Salbutamol"><svg viewBox="0 0 48 48"><path d="M22 7h15v9H22zM23 16 17 38q-1 4 3 4h13q3 0 4-4l5-22zM17 38l-8 2q-3 1-3 4h19"/></svg><span><strong>Salbutamol</strong><small>2 puffs = 1 dose</small></span></button>
 <button class="med" data-med="Berodual"><svg viewBox="0 0 48 48"><path d="M22 7h15v9H22zM23 16 17 38q-1 4 3 4h13q3 0 4-4l5-22zM17 38l-8 2q-3 1-3 4h19"/></svg><span><strong>Berodual</strong><small>2 puffs = 1 dose</small></span></button>
@@ -75,7 +83,7 @@
 <section class="panel" id="archivePanel"><div class="headrow"><h2 class="sectiontitle" style="margin:0">Flare archive</h2><button class="btn secondary" id="export">Export JSON</button></div><p class="small">Compact daily summaries only after a flare ends. Detailed event times and free-text notes are not kept in the archive.</p><div id="archive"></div></section>
 <div class="footer">Saved in this browser on this device. Export a backup regularly.</div></main><div id="modalRoot"></div>
 <script>
-const SEVS=['Green','Green-yellow','Yellow','Orange','Red'];const SYMPTOMS=['Shortness of breath','Chest tightness','Hyperinflation','Cough','Abdominals engaged','High RR'];const KEY='flareDiaryBlue_v1';let state=load();state.active?.entries?.forEach(e=>{if(e.type!=='symptom')delete e.severity});let selectedSeverity='Yellow';
+const SEVS=['Green','Green-yellow','Yellow','Orange','Red'];const SYMPTOMS=['Shortness of breath','Chest tightness','Hyperinflation','Cough','Abdominals engaged','High RR'];const KEY='flareDiaryBlue_v1';let state=load();state.doseChecks=state.doseChecks||{};state.active?.entries?.forEach(e=>{if(e.type!=='symptom')delete e.severity});let selectedSeverity='Yellow';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{active:null,archives:[]}}catch{return{active:null,archives:[]}}}function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
 function dateKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function fmtDate(k){let [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}function dateKeyFromDate(dt){return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`}function timeNow(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}function dayNum(k){return Math.floor((new Date(k+'T12:00:00')-new Date(state.active.startDate+'T12:00:00'))/86400000)+1}
 function todayEntries(){return state.active?.entries.filter(e=>e.date===dateKey())||[]}function countMed(name,entries=todayEntries()){return entries.filter(e=>e.type==='med'&&e.name===name).length}function bronchodilatorCount(entries=todayEntries()){return entries.filter(e=>e.type==='med'&&['Salbutamol','Berodual'].includes(e.name)).length}function entryMoment(e){let parsed=e.date&&e.time?new Date(`${e.date}T${e.time}`).getTime():NaN;return Number.isFinite(parsed)?parsed:(e.stamp||0)}function lastBronchodilator(){let a=state.active?.entries.filter(e=>e.type==='med'&&['Salbutamol','Berodual'].includes(e.name))||[];return a.length?a.reduce((x,y)=>entryMoment(x)>entryMoment(y)?x:y):null}
@@ -136,7 +144,19 @@ function wireDayActions(container){
   container.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editEntry(b.dataset.edit));
   container.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteEntry(b.dataset.delete));
 }
-function render(){let a=state.active;document.getElementById('status').textContent=a?'Flare in progress':'No active flare';document.getElementById('dayline').textContent=a?`Current flare has been ongoing for ${dayNum(dateKey())} ${dayNum(dateKey())===1?'day':'days'}, since ${fmtDate(a.startDate)}.`:'Start a flare to begin logging.';document.getElementById('startFlare').style.display=a?'none':'';document.getElementById('endFlare').disabled=!a;let es=todayEntries(),bc=bronchodilatorCount(es);document.getElementById('totalDose').textContent=`${bc} ${bc===1?'dose':'doses'}`;document.getElementById('totalPuffs').textContent=`${bc*2} puffs total`;document.getElementById('salCount').textContent=`${countMed('Salbutamol',es)} doses`;document.getElementById('berCount').textContent=`${countMed('Berodual',es)} doses`;let last=lastBronchodilator();document.getElementById('lastTime').textContent=last?elapsed(entryMoment(last)):'—';let dv=a?.entries.find(e=>e.type==='dailyMed'&&e.kind==='Viani'&&e.date===dateKey()),dp=a?.entries.find(e=>e.type==='dailyMed'&&e.kind==='Prednisolon'&&e.date===dateKey());document.getElementById('dailyVianiStatus').textContent=dv?dv.name:'Choose Viani or Viani Forte';document.getElementById('dailyPredStatus').textContent=dp?`${dp.mg} mg today`:'Set today\'s total mg';renderPreviousDays();let log=document.getElementById('log');log.innerHTML='';
+function renderDoseChecks(){
+  let checks=state.doseChecks[dateKey()]||{};
+  document.querySelectorAll('[data-dose-check]').forEach(input=>{
+    input.checked=!!checks[input.dataset.doseCheck];
+    input.onchange=()=>{
+      let day=state.doseChecks[dateKey()]||{};
+      day[input.dataset.doseCheck]=input.checked;
+      state.doseChecks[dateKey()]=day;
+      localStorage.setItem(KEY,JSON.stringify(state));
+    };
+  });
+}
+function render(){let a=state.active;document.getElementById('status').textContent=a?'Flare in progress':'No active flare';document.getElementById('dayline').textContent=a?`Current flare has been ongoing for ${dayNum(dateKey())} ${dayNum(dateKey())===1?'day':'days'}, since ${fmtDate(a.startDate)}.`:'Start a flare to begin logging.';document.getElementById('startFlare').style.display=a?'none':'';document.getElementById('endFlare').disabled=!a;renderDoseChecks();let es=todayEntries(),bc=bronchodilatorCount(es);document.getElementById('totalDose').textContent=`${bc} ${bc===1?'dose':'doses'}`;document.getElementById('totalPuffs').textContent=`${bc*2} puffs total`;document.getElementById('salCount').textContent=`${countMed('Salbutamol',es)} doses`;document.getElementById('berCount').textContent=`${countMed('Berodual',es)} doses`;let last=lastBronchodilator();document.getElementById('lastTime').textContent=last?elapsed(entryMoment(last)):'—';let dv=a?.entries.find(e=>e.type==='dailyMed'&&e.kind==='Viani'&&e.date===dateKey()),dp=a?.entries.find(e=>e.type==='dailyMed'&&e.kind==='Prednisolon'&&e.date===dateKey());document.getElementById('dailyVianiStatus').textContent=dv?dv.name:'Choose Viani or Viani Forte';document.getElementById('dailyPredStatus').textContent=dp?`${dp.mg} mg today`:'Set today\'s total mg';renderPreviousDays();let log=document.getElementById('log');log.innerHTML='';
 let todayEs=a?.entries.filter(e=>e.date===dateKey())||[];
 document.getElementById('logCount').textContent=`${todayEs.filter(e=>e.type!=='dailyMed').length} events`;
 if(!a)log.innerHTML='<p class="small">No entries yet.</p>';
