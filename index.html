@@ -27,7 +27,7 @@
 .day-event-body{min-width:0;flex:1;font-size:14px;line-height:1.35;color:#355575}
 .day-event-body strong{color:var(--ink);font-weight:700}
 .day-event-body .tag{font-size:11px;vertical-align:middle;margin-left:4px}
-.archive-content{font-size:14px;color:#355575;padding-top:10px;display:grid;gap:5px}.hidden{display:none!important}.modalback{position:fixed;inset:0;background:#09284955;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:10}.modal{width:min(100%,560px);max-height:92dvh;overflow:auto;background:#f8fbff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 20px 70px #001c3d44}.modal h2{margin:0 0 6px;font-size:24px}.formlabel{font-size:14px;font-weight:700;margin:14px 0 7px;display:block}.note{font-size:12px;color:var(--muted)}.footer{font-size:12px;color:var(--muted);text-align:center;padding:12px}.pill{border-radius:22px;background:#e4f2ff;padding:7px 11px;font-size:13px;color:#225c91}
+.archive-content{font-size:14px;color:#355575;padding-top:10px;display:grid;gap:5px}.hidden{display:none!important}.modalback{position:fixed;inset:0;background:#09284955;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:10}.modal{width:min(100%,560px);max-height:92dvh;overflow:auto;background:#f8fbff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 20px 70px #001c3d44}.modal h2{margin:0 0 6px;font-size:24px}.formlabel{font-size:14px;font-weight:700;margin:14px 0 7px;display:block}.note{font-size:12px;color:var(--muted)}.footer{font-size:12px;color:var(--muted);text-align:center;padding:12px}.pill{border-radius:22px;background:#e4f2ff;padding:7px 11px;font-size:13px;color:#225c91}.emergency-launch{width:100%;margin:12px 0 14px;background:#c91f35;color:#fff;border:0;border-radius:15px;padding:15px 16px;font:800 17px system-ui;letter-spacing:.01em;box-shadow:0 3px 0 #9e1729;cursor:pointer}.emergency-launch:active{transform:translateY(1px);box-shadow:0 2px 0 #9e1729}.emergency-view{align-items:center;z-index:20;padding:12px}.emergency-modal{width:min(100%,560px);max-height:94dvh;padding:18px;background:#f8fbff}.emergency-modal h2{font-size:27px;line-height:1.2;margin:0}.emergency-modal .emergency-section{background:linear-gradient(135deg,#edf7ff,#e2f1ff);border:1px solid #b8d9f8;border-radius:16px;padding:14px;margin-top:12px}.emergency-modal .emergency-section h3{font-size:18px;margin:0 0 9px;color:#14385e}.emergency-modal .emergency-value{font-size:19px;font-weight:750;line-height:1.35;color:#10294a}.emergency-modal .emergency-detail{font-size:16px;line-height:1.45;color:#355575;margin-top:3px}.emergency-modal .field{font-size:17px;line-height:1.45;min-height:120px}.emergency-modal .formlabel{font-size:16px;margin:0 0 8px}.emergency-close{border:0;background:transparent;color:#14385e;font-size:28px;line-height:1;cursor:pointer;padding:0 4px}.emergency-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.version{font-size:12px;color:var(--muted);text-align:center;padding:4px 0 12px}
 @media(max-width:420px){.panel{padding:14px}.stat{padding:11px}.med{gap:7px}.med svg{width:30px;height:30px}.med strong{font-size:14px}.med small{font-size:12px}.big{font-size:28px}}
 
 /* Inline symptom severity selector */
@@ -59,7 +59,7 @@
 
 .daily-med-content{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.daily-dose-checks{display:flex;gap:10px;margin-top:7px;flex-wrap:wrap}.daily-dose-checks label{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#496783;white-space:nowrap}.daily-dose-checks input{width:14px;height:14px;margin:0;accent-color:#2878b9}</style></head><body><main>
 <div class="top"><div class="brand">Breather · Flare diary</div><button id="archiveJump">Archive</button></div>
-<section class="panel" id="activePanel"><div class="headrow"><h1 class="h1">Asthma flare</h1><span class="badge" id="status">No active flare</span></div><p class="sub" id="dayline">Start a flare to begin logging.</p>
+<button class="emergency-launch" id="emergencyOpen" type="button">Emergency Summary</button>\n<section class="panel" id="activePanel"><div class="headrow"><h1 class="h1">Asthma flare</h1><span class="badge" id="status">No active flare</span></div><p class="sub" id="dayline">Start a flare to begin logging.</p>
 <div class="row" style="margin:0 0 16px"><button class="btn" id="startFlare">Start flare</button><button class="btn danger" id="endFlare" disabled>Mark flare as finished</button></div>
 <div class="stats"><div class="stat"><div class="label">Bronchodilator total</div><div class="big" id="totalDose">0 doses</div><div class="small" id="totalPuffs">0 puffs total</div><div class="indented"><div><span>Salbutamol</span><b id="salCount">0 doses</b></div><div><span>Berodual</span><b id="berCount">0 doses</b></div></div></div><div class="stat"><div class="label">Last bronchodilator</div><div class="big" id="lastTime">—</div><div class="small">Salbutamol or Berodual</div><div class="small" style="margin-top:9px">Shortest interval<br><span id="shortestSalbutamolInterval">—</span></div></div></div>
 <div class="rule"></div><h2 class="sectiontitle">Bronchodilators</h2><div class="medgrid">
@@ -73,11 +73,11 @@
 <section class="panel"><div class="headrow"><h2 class="sectiontitle" style="margin:0">Detailed log</h2><span class="pill" id="logCount">0 entries</span></div><div id="log"></div></section>
 <section class="panel" id="previousDaysPanel"><h2 class="sectiontitle">Previous days</h2><div id="previousDays"></div></section>
 <section class="panel" id="archivePanel"><div class="headrow"><h2 class="sectiontitle" style="margin:0">Flare archive</h2><button class="btn secondary" id="export">Export JSON</button></div><p class="small">Compact daily summaries only after a flare ends. Detailed event times and free-text notes are not kept in the archive.</p><div id="archive"></div></section>
-<div class="footer">Saved in this browser on this device. Export a backup regularly.</div></main><div id="modalRoot"></div>
+<div class="footer">Saved in this browser on this device. Export a backup regularly.</div><div class="version">Breather · v1.10</div></main><div id="modalRoot"></div>
 <script>
 const SEVS=['Green','Green-yellow','Yellow','Orange','Red'];const SYMPTOMS=['Shortness of breath','Chest tightness','Hyperinflation','Cough','Abdominals engaged','High RR'];const KEY='flareDiaryBlue_v1';let state=load();state.doseChecks=state.doseChecks||{};state.active?.entries?.forEach(e=>{if(e.type!=='symptom')delete e.severity});let selectedSeverity='Yellow';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{active:null,archives:[]}}catch{return{active:null,archives:[]}}}function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-function dateKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function fmtDate(k){let [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}function dateKeyFromDate(dt){return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`}function timeNow(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}function dayNum(k){return Math.floor((new Date(k+'T12:00:00')-new Date(state.active.startDate+'T12:00:00'))/86400000)+1}
+function dateKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function fmtDate(k){let [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}function dateKeyFromDate(dt){return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`}function timeNow(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}function dayNum(k){return Math.floor((new Date(k+'T12:00:00')-new Date(state.active.startDate+'T12:00:00'))/86400000)+1}
 function todayEntries(){return state.active?.entries.filter(e=>e.date===dateKey())||[]}function countMed(name,entries=todayEntries()){return entries.filter(e=>e.type==='med'&&e.name===name).length}function bronchodilatorCount(entries=todayEntries()){return entries.filter(e=>e.type==='med'&&['Salbutamol','Berodual'].includes(e.name)).length}function entryMoment(e){let parsed=e.date&&e.time?new Date(`${e.date}T${e.time}`).getTime():NaN;return Number.isFinite(parsed)?parsed:(e.stamp||0)}function lastBronchodilator(){let a=state.active?.entries.filter(e=>e.type==='med'&&['Salbutamol','Berodual'].includes(e.name))||[];return a.length?a.reduce((x,y)=>entryMoment(x)>entryMoment(y)?x:y):null}
 function bronchodilatorIntervalStats(entries){
   let doses=entries.filter(e=>e.type==='med'&&['Salbutamol','Berodual'].includes(e.name))
@@ -174,6 +174,57 @@ function renderDoseChecks(){
     };
   });
 }
+
+function emergencySummaryMarkup(){
+  const a=state.active, now=Date.now(), cutoff=now-24*60*60*1000;
+  const recent=(a?.entries||[]).filter(e=>e.type==='med'&&['Salbutamol','Berodual'].includes(e.name)&&entryMoment(e)>=cutoff&&entryMoment(e)<=now);
+  const sal=recent.filter(e=>e.name==='Salbutamol').length, ber=recent.filter(e=>e.name==='Berodual').length;
+  const last=lastBronchodilator();
+  const elapsedText=last?`${elapsed(entryMoment(last))} ago`:'No inhaler recorded';
+  const latestDaily=(kind)=> (a?.entries||[]).filter(e=>e.type==='dailyMed'&&e.kind===kind)
+    .slice().sort((x,y)=>entryMoment(y)-entryMoment(x))[0];
+  const controller=latestDaily('Viani');
+  const pred=latestDaily('Prednisolon');
+  const flare=a?`Day ${dayNum(dateKey())}`:'No active flare';
+  const start=a?`Started ${fmtDate(a.startDate)}`:'';
+  return `<div class="modalback emergency-view"><div class="modal emergency-modal">
+    <div class="emergency-header"><h2>Emergency summary</h2><button class="emergency-close" id="emergencyClose" aria-label="Close">×</button></div>
+    <section class="emergency-section"><h3>Current medication</h3>
+      <div class="emergency-value">Controller: ${escapeHtml(controller?.name||'Not recorded')}</div>
+      <div class="emergency-detail">Prednisolone: ${pred?`${escapeHtml(pred.mg)} mg (${pred.date===dateKey()?'today':fmtDate(pred.date)})`:'Not recorded today'}</div>
+    </section>
+    <section class="emergency-section"><h3>Inhaler use · last 24 hours</h3>
+      <div class="emergency-value">${recent.length} ${recent.length===1?'dose':'doses'} total</div>
+      <div class="emergency-detail">Salbutamol ${sal} · Berodual ${ber}</div>
+    </section>
+    <section class="emergency-section"><h3>Last inhaler</h3>
+      <div class="emergency-value">${escapeHtml(elapsedText)}</div>
+      <div class="emergency-detail">${last?escapeHtml(last.name):'No inhaler recorded'}</div>
+    </section>
+    <section class="emergency-section"><h3>Flare duration</h3>
+      <div class="emergency-value">${escapeHtml(flare)}</div>
+      <div class="emergency-detail">${escapeHtml(start)}</div>
+    </section>
+    <section class="emergency-section"><h3>Important general information</h3>
+      <textarea class="field" id="emergencyInfo" rows="5" placeholder="Add important information for an emergency (e.g. other medication, allergies, relevant medical history, emergency contacts)…">${escapeHtml(state.emergencyInfo||'')}</textarea>
+      <div class="emergency-detail">This information is saved on this device and can be updated at any time.</div>
+      <button class="btn" id="saveEmergencyInfo" style="width:100%;margin-top:10px">Save information</button>
+    </section>
+  </div></div>`;
+}
+function openEmergencySummary(){
+  const root=document.getElementById('modalRoot');
+  root.innerHTML=emergencySummaryMarkup();
+  root.querySelector('#emergencyClose').onclick=()=>root.innerHTML='';
+  root.querySelector('#saveEmergencyInfo').onclick=()=>{
+    state.emergencyInfo=root.querySelector('#emergencyInfo').value;
+    localStorage.setItem(KEY,JSON.stringify(state));
+    const b=root.querySelector('#saveEmergencyInfo');
+    b.textContent='Saved';
+    setTimeout(()=>{if(b.isConnected)b.textContent='Save information'},1200);
+  };
+}
+document.getElementById('emergencyOpen').onclick=openEmergencySummary;
 function render(){let a=state.active;document.getElementById('status').textContent=a?'Flare in progress':'No active flare';document.getElementById('dayline').textContent=a?`Current flare has been ongoing for ${dayNum(dateKey())} ${dayNum(dateKey())===1?'day':'days'}, since ${fmtDate(a.startDate)}.`:'Start a flare to begin logging.';document.getElementById('startFlare').style.display=a?'none':'';document.getElementById('endFlare').disabled=!a;renderDoseChecks();let es=todayEntries(),bc=bronchodilatorCount(es);document.getElementById('totalDose').textContent=`${bc} ${bc===1?'dose':'doses'}`;document.getElementById('totalPuffs').textContent=`${bc*2} puffs total`;document.getElementById('salCount').textContent=`${countMed('Salbutamol',es)} doses`;document.getElementById('berCount').textContent=`${countMed('Berodual',es)} doses`;let last=lastBronchodilator();document.getElementById('lastTime').textContent=last?elapsed(entryMoment(last)):'—';let todayBronchodilatorIntervals=bronchodilatorIntervalStats(es);document.getElementById('shortestSalbutamolInterval').textContent=formatInterval(todayBronchodilatorIntervals?.shortest??null);let dv=a?.entries.find(e=>e.type==='dailyMed'&&e.kind==='Viani'&&e.date===dateKey()),dp=a?.entries.find(e=>e.type==='dailyMed'&&e.kind==='Prednisolon'&&e.date===dateKey());document.getElementById('dailyVianiStatus').textContent=dv?dv.name:'Choose Viani or Viani Forte';document.getElementById('dailyPredStatus').textContent=dp?`${dp.mg} mg today`:'Set today\'s total mg';renderPreviousDays();let log=document.getElementById('log');log.innerHTML='';
 let todayEs=a?.entries.filter(e=>e.date===dateKey())||[];
 document.getElementById('logCount').textContent=`${todayEs.filter(e=>e.type!=='dailyMed').length} events`;
@@ -184,6 +235,6 @@ renderArchive()}
 function editEntry(id){let e=state.active?.entries.find(x=>x.id===id);if(!e)return;selectedSeverity=e.severity||'Yellow';let fields='';if(e.type==='med'){if(['Salbutamol','Berodual'].includes(e.name)){fields+=`<label class="formlabel">Medication</label><select class="field" name="name"><option ${e.name==='Salbutamol'?'selected':''}>Salbutamol</option><option ${e.name==='Berodual'?'selected':''}>Berodual</option></select><p class="note">One dose = 2 puffs.</p>`}else fields+=`<label class="formlabel">Dose (mg)</label><input class="field" name="mg" type="number" min="0" step="0.5" required value="${e.mg||''}">`;}else if(e.type==='dailyMed'){if(e.kind==='Viani')fields+=`<label class="formlabel">Today's inhaler</label><select class="field" name="name"><option ${e.name==='Viani'?'selected':''}>Viani</option><option ${e.name==='Viani Forte'?'selected':''}>Viani Forte</option></select>`;else fields+=`<label class="formlabel">Today's total dose (mg)</label><input class="field" name="mg" type="number" min="0" step="0.5" required value="${e.mg||''}">`;}else if(e.type==='symptom'){let selected=e.symptoms||[e.name];fields+=`<label class="formlabel">Symptoms</label><div class="symptom-checks">${SYMPTOMS.map(s=>`<label class="symptom-check"><input type="checkbox" name="symptoms" value="${escapeHtml(s)}" ${selected.includes(s)?'checked':''}><span>${escapeHtml(s)}</span></label>`).join('')}</div><label class="formlabel">Observation</label><textarea class="field" name="note" rows="3">${escapeHtml(e.note||'')}</textarea><label class="formlabel">Peak Flow (L/min)</label><input class="field" name="peakFlow" type="number" min="0" step="1" value="${e.peakFlow??''}">`;}else fields+=`<label class="formlabel">Observation</label><textarea class="field" name="note" rows="3" required>${escapeHtml(e.note||'')}</textarea>`;openModal('Edit entry',fields,f=>{e.date=f.get('date');e.time=f.get('time');e.stamp=new Date(`${e.date}T${e.time}`).getTime();if(e.type==='symptom')e.severity=selectedSeverity;if(e.type==='med'){if(['Salbutamol','Berodual'].includes(e.name)){e.name=f.get('name');e.doses=1;e.puffs=2}else e.mg=Number(f.get('mg'))}else if(e.type==='dailyMed'){if(e.kind==='Viani')e.name=f.get('name');else e.mg=Number(f.get('mg'))}else if(e.type==='symptom'){e.symptoms=f.getAll('symptoms');e.name=e.symptoms.join(', ');e.present=true;e.note=f.get('note')||'';let pf=f.get('peakFlow');e.peakFlow=pf===''?null:Number(pf)}else e.note=f.get('note')},e.type==='symptom',{date:e.date,time:e.time})}
 function deleteEntry(id){if(!state.active)return;if(!confirm('Delete this entry? This cannot be undone.'))return;state.active.entries=state.active.entries.filter(e=>e.id!==id);save()}
 function elapsed(t){let m=Math.max(0,Math.floor((Date.now()-t)/60000));return m<60?`${m}m`:`${Math.floor(m/60)}h ${m%60}m`}function renderArchive(){let box=document.getElementById('archive');box.innerHTML='';if(!state.archives.length){box.innerHTML='<p class="small">No completed flares archived yet.</p>';return}state.archives.forEach((f,i)=>{let details=document.createElement('details');details.className='archive-day';details.innerHTML=`<summary>Flare · ${fmtDate(f.startDate)} – ${fmtDate(f.endDate)}</summary>`;f.days.forEach(d=>{let c=d.counts;let sev=Object.entries(d.severity).map(([k,v])=>`${v}× ${k}`).join(', ')||'No severity entries';let symptoms=Object.entries(d.symptoms).map(([k,v])=>`${k}: ${v}`).join(' · ')||'No symptom snapshots';let content=document.createElement('div');content.className='archive-content';content.innerHTML=`<strong>${fmtDate(d.date)} · Day ${d.day}</strong><div>Bronchodilator total: ${c.bronchodilator} doses</div><div>Salbutamol: ${c.salbutamol} doses · Berodual: ${c.berodual} doses</div><div>Controller: ${c.vianiForte?'Viani Forte':c.viani?'Viani':'Not recorded'}</div><div>Prednisolon: ${c.prednisolonMg} mg daily total</div><div>Severity: ${escapeHtml(sev)}</div><div>Symptoms: ${escapeHtml(symptoms)}</div>`;details.appendChild(content)});box.appendChild(details)})}
-function escapeHtml(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}document.getElementById('archiveJump').onclick=()=>document.getElementById('archivePanel').scrollIntoView({behavior:'smooth'});document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify({active:state.active,archives:state.archives},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='asthma-flare-diary-backup.json';a.click();URL.revokeObjectURL(url)};
+function escapeHtml(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}document.getElementById('archiveJump').onclick=()=>document.getElementById('archivePanel').scrollIntoView({behavior:'smooth'});document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify({active:state.active,archives:state.archives,emergencyInfo:state.emergencyInfo||''},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='asthma-flare-diary-backup.json';a.click();URL.revokeObjectURL(url)};
 render();setInterval(()=>{if(state.active)render()},30000);
 </script></body></html>
