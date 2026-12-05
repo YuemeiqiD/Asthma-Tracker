@@ -58,7 +58,7 @@
 .day-event.cat-blue .day-event-body strong{color:#176cae}
 
 .daily-med-content{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.daily-dose-checks{display:flex;gap:10px;margin-top:7px;flex-wrap:wrap}.daily-dose-checks label{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#496783;white-space:nowrap}.daily-dose-checks input{width:14px;height:14px;margin:0;accent-color:#2878b9}</style></head><body><main>
-<div class="top"><div class="brand">Breather · Flare diary</div><button id="archiveJump">Archive</button></div>
+<div class="top"><div><div class="brand">Breather · Flare diary</div><div class="version" style="margin-top:2px">v1.19</div></div><button id="archiveJump">Archive</button></div>
 <button class="emergency-launch" id="emergencyOpen" type="button">Emergency Summary</button>
 <section class="panel" id="activePanel"><div class="headrow"><h1 class="h1">Asthma flare</h1><span class="badge" id="status">No active flare</span></div><p class="sub" id="dayline">Start a flare to begin logging.</p>
 <div class="row" style="margin:0 0 16px"><button class="btn" id="startFlare">Start flare</button><button class="btn danger" id="endFlare" disabled>Mark flare as finished</button></div>
@@ -74,7 +74,7 @@
 <section class="panel"><div class="headrow"><h2 class="sectiontitle" style="margin:0">Detailed log</h2><span class="pill" id="logCount">0 entries</span></div><div id="log"></div></section>
 <section class="panel" id="previousDaysPanel"><h2 class="sectiontitle">Previous days</h2><div id="previousDays"></div></section>
 <section class="panel" id="archivePanel"><div class="headrow"><h2 class="sectiontitle" style="margin:0">Flare archive</h2><button class="btn secondary" id="export">Export JSON</button></div><p class="small">Compact daily summaries only after a flare ends. Detailed event times and free-text notes are not kept in the archive.</p><div id="archive"></div></section>
-<div class="footer">Saved in this browser on this device. Export a backup regularly.</div><div class="version">Breather · v1.10</div></main><div id="modalRoot"></div>
+<div class="footer">Saved in this browser on this device. Export a backup regularly.</div></main><div id="modalRoot"></div>
 <script>
 const SEVS=['Green','Green-yellow','Yellow','Orange','Red'];const SYMPTOMS=['Shortness of breath','Chest tightness','Hyperinflation','Cough','Abdominals engaged','High RR'];const KEY='flareDiaryBlue_v1';let state=load();state.doseChecks=state.doseChecks||{};state.active?.entries?.forEach(e=>{if(e.type!=='symptom')delete e.severity});let selectedSeverity='Yellow';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{active:null,archives:[]}}catch{return{active:null,archives:[]}}}function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
@@ -253,15 +253,13 @@ function emergencySummaryMarkup(){
       <button type="button" class="btn secondary" id="editEmergencyInfo" style="width:100%;margin-top:10px">${de?(infoText?'Bearbeiten':'Informationen hinzufügen'):(infoText?'Edit':'Add information')}</button>
     </section>
     <section class="emergency-section"><h3>${t.medication}</h3>
-      <div class="emergency-value">${t.controller}: ${escapeHtml(controller?(controller.name==='Viani Forte'?'Viani Forte (BID)':controller.name):t.notRecorded)}</div>
-      <div class="emergency-value" style="margin-top:5px">${t.pred}: ${pred?`${escapeHtml(pred.mg)} mg`:t.notToday}</div>
-      ${predDays?`<div class="emergency-detail">${de?`${predDays} ${predDays===1?'Tag':'Tage'}`:`${predDays} ${predDays===1?'day':'days'}`}</div>`:''}
-      <div class="emergency-detail" style="margin-top:7px">${de?'Salbutamol bei Bedarf':'Salbutamol as needed'}</div>
-      <div class="emergency-detail">${de?'Berodual bei Bedarf':'Berodual as needed'}</div>
+      <div class="emergency-value">${t.controller}: ${escapeHtml(controller?`${controller.name}${['Viani','Viani Forte'].includes(controller.name)?' (BID)':''}`:t.notRecorded)}</div>
+      <div class="emergency-value" style="margin-top:5px">${t.pred}: ${pred?`${escapeHtml(pred.mg)} mg/d${predDays?(de?` seit ${predDays} ${predDays===1?'Tag':'Tagen'}`:` for the last ${predDays} ${predDays===1?'day':'days'}`):''}`:t.notToday}</div>
+      <div class="emergency-detail" style="margin-top:7px">${de?'Bedarf: Salbutamol und Berodual':'Reliever: Salbutamol and Berodual'}</div>
     </section>
     <section class="emergency-section"><h3>${t.inhalerUse}</h3>
       <div class="emergency-value">${recent.length} ${doseLabel} ${t.total} (${recent.length*2} ${de?'Hübe':'puffs'})</div>
-      <div class="emergency-detail">Salbutamol: ${sal} ${de?'Dosen':'doses'} (${sal*2} ${de?'Hübe':'puffs'}) · Berodual: ${ber} ${de?'Dosen':'doses'} (${ber*2} ${de?'Hübe':'puffs'})</div>
+      <div class="emergency-detail">Salbutamol: ${sal} ${de?'Dosen':'doses'} · Berodual: ${ber} ${de?'Dosen':'doses'}</div>
     </section>
     <section class="emergency-section"><h3>${t.lastInhaler}</h3>
       <div class="emergency-value">${escapeHtml(elapsedText)}</div>
