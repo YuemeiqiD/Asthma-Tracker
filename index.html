@@ -59,7 +59,8 @@
 
 .daily-med-content{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.daily-dose-checks{display:flex;gap:10px;margin-top:7px;flex-wrap:wrap}.daily-dose-checks label{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#496783;white-space:nowrap}.daily-dose-checks input{width:14px;height:14px;margin:0;accent-color:#2878b9}</style></head><body><main>
 <div class="top"><div class="brand">Breather · Flare diary</div><button id="archiveJump">Archive</button></div>
-<button class="emergency-launch" id="emergencyOpen" type="button">Emergency Summary</button>\n<section class="panel" id="activePanel"><div class="headrow"><h1 class="h1">Asthma flare</h1><span class="badge" id="status">No active flare</span></div><p class="sub" id="dayline">Start a flare to begin logging.</p>
+<button class="emergency-launch" id="emergencyOpen" type="button">Emergency Summary</button>
+<section class="panel" id="activePanel"><div class="headrow"><h1 class="h1">Asthma flare</h1><span class="badge" id="status">No active flare</span></div><p class="sub" id="dayline">Start a flare to begin logging.</p>
 <div class="row" style="margin:0 0 16px"><button class="btn" id="startFlare">Start flare</button><button class="btn danger" id="endFlare" disabled>Mark flare as finished</button></div>
 <div class="stats"><div class="stat"><div class="label">Bronchodilator total</div><div class="big" id="totalDose">0 doses</div><div class="small" id="totalPuffs">0 puffs total</div><div class="indented"><div><span>Salbutamol</span><b id="salCount">0 doses</b></div><div><span>Berodual</span><b id="berCount">0 doses</b></div></div></div><div class="stat"><div class="label">Last bronchodilator</div><div class="big" id="lastTime">—</div><div class="small">Salbutamol or Berodual</div><div class="small" style="margin-top:9px">Shortest interval<br><span id="shortestSalbutamolInterval">—</span></div></div></div>
 <div class="rule"></div><h2 class="sectiontitle">Bronchodilators</h2><div class="medgrid">
@@ -175,40 +176,77 @@ function renderDoseChecks(){
   });
 }
 
+
 function emergencySummaryMarkup(){
+  const lang=state.emergencyLanguage||'en', de=lang==='de';
+  const t={
+    title:de?'Notfallübersicht':'Emergency summary',
+    general:de?'Wichtige allgemeine Informationen':'Important general information',
+    placeholder:de?'Wichtige Informationen für einen Notfall (z. B. weitere Medikamente, Allergien, relevante Krankengeschichte, Notfallkontakte) …':'Add important information for an emergency (e.g. other medication, allergies, relevant medical history, emergency contacts)…',
+    saved:de?'Diese Informationen werden auf diesem Gerät gespeichert und können jederzeit aktualisiert werden.':'This information is saved on this device and can be updated at any time.',
+    save:de?'Informationen speichern':'Save information',
+    savedButton:de?'Gespeichert':'Saved',
+    medication:de?'Aktuelle Medikation':'Current medication',
+    controller:de?'Dauermedikation':'Controller',
+    pred:de?'Prednisolon':'Prednisolone',
+    notRecorded:de?'Nicht dokumentiert':'Not recorded',
+    notToday:de?'Heute nicht dokumentiert':'Not recorded today',
+    today:de?'heute':'today',
+    recordedOn:de?'an':'on',
+    days:de?'Tagen':'days',
+    day:de?'Tag':'day',
+    duringFlare:de?'während dieses Schubs dokumentiert':'recorded during this flare',
+    inhalerUse:de?'Inhalatoranwendung · letzte 24 Stunden':'Inhaler use · last 24 hours',
+    dose:de?'Dosis':'dose',
+    doses:de?'Dosen':'doses',
+    total:de?'insgesamt':'total',
+    lastInhaler:de?'Letzte Inhalatoranwendung':'Last inhaler',
+    ago:de?'her':'ago',
+    flareDuration:de?'Dauer des Asthmaschubs':'Flare duration',
+    flareDay:de?'Tag':'Day',
+    noFlare:de?'Kein aktiver Asthmaschub':'No active flare',
+    started:de?'Beginn':'Started',
+    close:de?'Schließen':'Close'
+  };
   const a=state.active, now=Date.now(), cutoff=now-24*60*60*1000;
   const recent=(a?.entries||[]).filter(e=>e.type==='med'&&['Salbutamol','Berodual'].includes(e.name)&&entryMoment(e)>=cutoff&&entryMoment(e)<=now);
   const sal=recent.filter(e=>e.name==='Salbutamol').length, ber=recent.filter(e=>e.name==='Berodual').length;
   const last=lastBronchodilator();
-  const elapsedText=last?`${elapsed(entryMoment(last))} ago`:'No inhaler recorded';
+  const elapsedText=last?`${elapsed(entryMoment(last))} ${t.ago}`:(de?'Keine Inhalatoranwendung dokumentiert':'No inhaler recorded');
   const latestDaily=(kind)=> (a?.entries||[]).filter(e=>e.type==='dailyMed'&&e.kind===kind)
     .slice().sort((x,y)=>entryMoment(y)-entryMoment(x))[0];
-  const controller=latestDaily('Viani');
-  const pred=latestDaily('Prednisolon');
-  const flare=a?`Day ${dayNum(dateKey())}`:'No active flare';
-  const start=a?`Started ${fmtDate(a.startDate)}`:'';
+  const controller=latestDaily('Viani'), pred=latestDaily('Prednisolon');
+  const predDays=new Set((a?.entries||[]).filter(e=>e.type==='dailyMed'&&e.kind==='Prednisolon').map(e=>e.date)).size;
+  const dateFmt=(k)=>new Date(...k.split('-').map(Number).map((v,i)=>i===1?v-1:v)).toLocaleDateString(de?'de-DE':'en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const flare=a?`${t.flareDay} ${dayNum(dateKey())}`:t.noFlare;
+  const start=a?`${t.started} ${dateFmt(a.startDate)}`:'';
+  const doseLabel=recent.length===1?t.dose:t.doses;
   return `<div class="modalback emergency-view"><div class="modal emergency-modal">
-    <div class="emergency-header"><h2>Emergency summary</h2><button class="emergency-close" id="emergencyClose" aria-label="Close">×</button></div>
-    <section class="emergency-section"><h3>Current medication</h3>
-      <div class="emergency-value">Controller: ${escapeHtml(controller?.name||'Not recorded')}</div>
-      <div class="emergency-detail">Prednisolone: ${pred?`${escapeHtml(pred.mg)} mg (${pred.date===dateKey()?'today':fmtDate(pred.date)})`:'Not recorded today'}</div>
+    <div class="emergency-header"><h2>${t.title}</h2><button class="emergency-close" id="emergencyClose" aria-label="${t.close}">×</button></div>
+    <div class="emergency-language" role="group" aria-label="Language" style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" class="btn ${!de?'':'secondary'}" id="emergencyEnglish" aria-pressed="${!de}" style="flex:1">English</button>
+      <button type="button" class="btn ${de?'':'secondary'}" id="emergencyGerman" aria-pressed="${de}" style="flex:1">Deutsch</button>
+    </div>
+    <section class="emergency-section"><h3>${t.general}</h3>
+      <textarea class="field" id="emergencyInfo" rows="5" placeholder="${t.placeholder}">${escapeHtml(state.emergencyInfo||'')}</textarea>
+      <div class="emergency-detail">${t.saved}</div>
+      <button class="btn" id="saveEmergencyInfo" style="width:100%;margin-top:10px">${t.save}</button>
     </section>
-    <section class="emergency-section"><h3>Inhaler use · last 24 hours</h3>
-      <div class="emergency-value">${recent.length} ${recent.length===1?'dose':'doses'} total</div>
+    <section class="emergency-section"><h3>${t.medication}</h3>
+      <div class="emergency-value">${t.controller}: ${escapeHtml(controller?.name||t.notRecorded)}</div>
+      <div class="emergency-detail">${t.pred}: ${pred?`${escapeHtml(pred.mg)} mg (${pred.date===dateKey()?t.today:dateFmt(pred.date)}) · ${de?'an':'recorded on'} ${predDays} ${predDays===1?t.day:t.days} ${t.duringFlare}`:t.notToday}</div>
+    </section>
+    <section class="emergency-section"><h3>${t.inhalerUse}</h3>
+      <div class="emergency-value">${recent.length} ${doseLabel} ${t.total}</div>
       <div class="emergency-detail">Salbutamol ${sal} · Berodual ${ber}</div>
     </section>
-    <section class="emergency-section"><h3>Last inhaler</h3>
+    <section class="emergency-section"><h3>${t.lastInhaler}</h3>
       <div class="emergency-value">${escapeHtml(elapsedText)}</div>
-      <div class="emergency-detail">${last?escapeHtml(last.name):'No inhaler recorded'}</div>
+      <div class="emergency-detail">${last?escapeHtml(last.name):(de?'Keine Inhalatoranwendung dokumentiert':'No inhaler recorded')}</div>
     </section>
-    <section class="emergency-section"><h3>Flare duration</h3>
+    <section class="emergency-section"><h3>${t.flareDuration}</h3>
       <div class="emergency-value">${escapeHtml(flare)}</div>
       <div class="emergency-detail">${escapeHtml(start)}</div>
-    </section>
-    <section class="emergency-section"><h3>Important general information</h3>
-      <textarea class="field" id="emergencyInfo" rows="5" placeholder="Add important information for an emergency (e.g. other medication, allergies, relevant medical history, emergency contacts)…">${escapeHtml(state.emergencyInfo||'')}</textarea>
-      <div class="emergency-detail">This information is saved on this device and can be updated at any time.</div>
-      <button class="btn" id="saveEmergencyInfo" style="width:100%;margin-top:10px">Save information</button>
     </section>
   </div></div>`;
 }
@@ -216,15 +254,24 @@ function openEmergencySummary(){
   const root=document.getElementById('modalRoot');
   root.innerHTML=emergencySummaryMarkup();
   root.querySelector('#emergencyClose').onclick=()=>root.innerHTML='';
+  root.querySelector('#emergencyEnglish').onclick=()=>switchEmergencyLanguage('en');
+  root.querySelector('#emergencyGerman').onclick=()=>switchEmergencyLanguage('de');
   root.querySelector('#saveEmergencyInfo').onclick=()=>{
     state.emergencyInfo=root.querySelector('#emergencyInfo').value;
     localStorage.setItem(KEY,JSON.stringify(state));
     const b=root.querySelector('#saveEmergencyInfo');
-    b.textContent='Saved';
-    setTimeout(()=>{if(b.isConnected)b.textContent='Save information'},1200);
+    b.textContent=(state.emergencyLanguage==='de'?'Gespeichert':'Saved');
   };
 }
+function switchEmergencyLanguage(lang){
+  const root=document.getElementById('modalRoot');
+  if(root.querySelector('#emergencyInfo'))state.emergencyInfo=root.querySelector('#emergencyInfo').value;
+  state.emergencyLanguage=lang;
+  localStorage.setItem(KEY,JSON.stringify(state));
+  openEmergencySummary();
+}
 document.getElementById('emergencyOpen').onclick=openEmergencySummary;
+
 function render(){let a=state.active;document.getElementById('status').textContent=a?'Flare in progress':'No active flare';document.getElementById('dayline').textContent=a?`Current flare has been ongoing for ${dayNum(dateKey())} ${dayNum(dateKey())===1?'day':'days'}, since ${fmtDate(a.startDate)}.`:'Start a flare to begin logging.';document.getElementById('startFlare').style.display=a?'none':'';document.getElementById('endFlare').disabled=!a;renderDoseChecks();let es=todayEntries(),bc=bronchodilatorCount(es);document.getElementById('totalDose').textContent=`${bc} ${bc===1?'dose':'doses'}`;document.getElementById('totalPuffs').textContent=`${bc*2} puffs total`;document.getElementById('salCount').textContent=`${countMed('Salbutamol',es)} doses`;document.getElementById('berCount').textContent=`${countMed('Berodual',es)} doses`;let last=lastBronchodilator();document.getElementById('lastTime').textContent=last?elapsed(entryMoment(last)):'—';let todayBronchodilatorIntervals=bronchodilatorIntervalStats(es);document.getElementById('shortestSalbutamolInterval').textContent=formatInterval(todayBronchodilatorIntervals?.shortest??null);let dv=a?.entries.find(e=>e.type==='dailyMed'&&e.kind==='Viani'&&e.date===dateKey()),dp=a?.entries.find(e=>e.type==='dailyMed'&&e.kind==='Prednisolon'&&e.date===dateKey());document.getElementById('dailyVianiStatus').textContent=dv?dv.name:'Choose Viani or Viani Forte';document.getElementById('dailyPredStatus').textContent=dp?`${dp.mg} mg today`:'Set today\'s total mg';renderPreviousDays();let log=document.getElementById('log');log.innerHTML='';
 let todayEs=a?.entries.filter(e=>e.date===dateKey())||[];
 document.getElementById('logCount').textContent=`${todayEs.filter(e=>e.type!=='dailyMed').length} events`;
