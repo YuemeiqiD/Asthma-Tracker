@@ -58,7 +58,7 @@
 .day-event.cat-blue .day-event-body strong{color:#176cae}
 
 .daily-med-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;min-height:78px}.daily-med-content small{min-height:18px}.daily-dose-checks{display:flex;gap:10px;margin-top:auto;padding-top:7px;flex-wrap:wrap}.daily-dose-checks label{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#496783;white-space:nowrap}.daily-dose-checks input{width:14px;height:14px;margin:0;accent-color:#2878b9}.med.daily-med-tile{min-height:112px;justify-content:flex-start;align-items:center;padding:12px 10px}</style></head><body><main>
-<div class="top"><div><div class="brand">Breather · Flare diary</div><div class="version" style="margin-top:2px">v1.21</div></div><button id="archiveJump">Archive</button></div>
+<div class="top"><div><div class="brand">Breather · Flare diary</div><div class="version" style="margin-top:2px">v1.22</div></div><button id="archiveJump">Archive</button></div>
 <button class="emergency-launch" id="emergencyOpen" type="button">Emergency Summary</button>
 <section class="panel" id="activePanel"><div class="headrow"><h1 class="h1">Asthma flare</h1><span class="badge" id="status">No active flare</span></div><p class="sub" id="dayline">Start a flare to begin logging.</p>
 <div class="row" style="margin:0 0 16px"><button class="btn" id="startFlare">Start flare</button><button class="btn danger" id="endFlare" disabled>Mark flare as finished</button></div>
@@ -262,7 +262,6 @@ function emergencySummaryMarkup(){
   const flare=a?`${t.flareDay} ${dayNum(dateKey())}`:t.noFlare;
   const start=a?`${t.started} ${dateFmt(a.startDate)}`:'';
   const doseLabel=recent.length===1?t.dose:t.doses;
-  const predDuration=predDays?(de?` · ${predDays} ${predDays===1?'Tag':'Tage'}`:` · ${predDays} ${predDays===1?'day':'days'}`):'';
   return `<div class="modalback emergency-view"><div class="modal emergency-modal">
     <div class="emergency-header"><h2>${t.title}</h2><button class="emergency-close" id="emergencyClose" aria-label="${t.close}">×</button></div>
     <div class="emergency-language" role="group" aria-label="Language" style="display:flex;gap:8px;margin-top:12px">
